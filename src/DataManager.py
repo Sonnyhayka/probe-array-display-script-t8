@@ -122,7 +122,7 @@ class ControlDataManager:
         shot_found = False
         for row in rows:  # Skip header row
             if row[0].value == shotname:
-                row[4].value = text  
+                row[3].value = text  
                 shot_found = True
                 break
         workbook.save(file_path)

@@ -240,7 +240,7 @@ def runShotAnalysis(shotnumber, start_time=0.2, end_time=0.2, power_sweep = Fals
                 electron_densities[j][i] = n_e_2
                 electron_densitie_errors[j][i] = err_n_e
                 electron_temperatures[j][i] = T_e_2
-                electron_densitie_errors[j][i] = err_T_e
+                electron_temperature_errors[j][i] = err_T_e
                 plasma_potentials[j][i] = plasma_potential
                 floating_potentials[j][i] = floating_potential
                 
@@ -257,7 +257,7 @@ def runShotAnalysis(shotnumber, start_time=0.2, end_time=0.2, power_sweep = Fals
                 electron_densities[j][i] = n_e_2
                 electron_densitie_errors[j][i] = err_n_e
                 electron_temperatures[j][i] = T_e_2
-                electron_densitie_errors[j][i] = err_T_e
+                electron_temperature_errors[j][i] = err_T_e
                 plasma_potentials[j][i] = plasma_potential
                 floating_potentials[j][i] = floating_potential
             

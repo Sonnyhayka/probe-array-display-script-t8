@@ -93,7 +93,7 @@ class IO(QObject):
         def curProcessing(input):
             
             voltage_processed = input #* 1.3 - 0.35
-            current = voltage_processed / int(self.getResistance())
+            current = voltage_processed / float(self.getResistance())
             
             return current
         

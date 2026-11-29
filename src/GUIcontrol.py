@@ -9,6 +9,15 @@ Modified by L. Corson for use in the linear Langmuir probe array code for SupRIS
 
 from PyQt5.QtWidgets import QWidget, QGridLayout, QComboBox, QLabel, QCheckBox, QLineEdit, QPushButton
 from PyQt5.QtCore import pyqtSlot, pyqtSignal, Qt
+import math
+
+
+def _validResistance(text):
+    try:
+        value = float(text)
+    except (TypeError, ValueError):
+        return False
+    return math.isfinite(value) and value > 0
 
 class MaceControl(QWidget):
     def __init__(self, io, **kwargs): 
@@ -90,6 +99,9 @@ class ProbeArrayWidget(QWidget):
         return "linear probe array"
         
     def changeResistance(self):
+        if not _validResistance(self.resistance_line_edit.text()):
+            self.resistance_text.setText("Invalid resistance, still using: " + str(self.io.getResistance()) + "ohms")
+            return
         self.io.updateResistance(self.resistance_line_edit.text())
         self.resistance = self.resistance_line_edit.text()
         self.resistance_text.setText("Resistance in use: " + str(self.io.getResistance()) + "ohms")
@@ -101,10 +113,17 @@ class ProbeArrayWidget(QWidget):
             self.__logging = False
         else:
             if self.resistance_line_edit.text() != '':
+                if not _validResistance(self.resistance_line_edit.text()):
+                    print("Invalid resistance entered: " + self.resistance_line_edit.text())
+                    return
                 self.resistance = self.resistance_line_edit.text()
                 self.io.updateResistance(self.resistance)
             else:
                 print("No resistance entered. Using the last entered resistance of " + str(self.resistance) + ".")
+            shot_number = self.shot_number_line_edit.text()
+            if shot_number != '' and not (shot_number.isascii() and shot_number.isdigit()):
+                print("Shot number must be digits only: " + shot_number)
+                return
             shot_data = {'RESISTANCE':self.resistance, 'COMMENT' : self.comment_line_edit.text(), 'SHOT_NUMBER': self.shot_number_line_edit.text()}
             success = self.io.startProbeLogging(shot_data)
             
